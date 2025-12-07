@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Clicker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            padding: 20px;
+            border: 1px solid #ccc;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Notify Me</h2>
+        <p>Simple Notification Demo</p>
+
+        <button id="btn-enable">Enable Notifications</button>
+        <button id="btn-send">Send Notification</button>
+    </div>
+
+    <script>
+        const enableBtn = document.getElementById('btn-enable');
+        const sendBtn = document.getElementById('btn-send');
+
+        // 1. Request Permission
+        enableBtn.addEventListener('click', () => {
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") {
+                    enableBtn.textContent = "Enabled";
+                    enableBtn.disabled = true;
+                }
+            });
+        });
+
+        // 2. Send Notification
+        sendBtn.addEventListener('click', () => {
+            if (Notification.permission === "granted") {
+                const notification = new Notification("Hey!", {
+                    body: "This is a simple notification."
+                });
+
+                setTimeout(() => notification.close(), 3000);
+            } else {
+                alert("Please enable notifications first.");
+            }
+        });
+    </script>
+
+</body>
+</html>
